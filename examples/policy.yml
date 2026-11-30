@@ -1,0 +1,9 @@
+fail_new: high
+fail_secrets: false
+sensitive: true
+required: [ast, secrets]
+restricted: [forbidden-example]
+suppressions:
+  - rule: SG009
+    path: cases.py
+    reason: Synthetic credential used by the labeled test fixture.

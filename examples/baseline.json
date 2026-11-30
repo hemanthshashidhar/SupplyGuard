@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "coverage": {
+    "inventory": "completed",
+    "ast": "completed",
+    "secrets": "completed",
+    "configuration": "completed",
+    "dependencies": "partial",
+    "semgrep": "skipped",
+    "gitleaks": "skipped"
+  },
+  "entries": {
+    "28af042c890fcd0e0858c9f1bc2c91d8abe1727d5028705f0f7f9ccb05ab99c0": [
+      "secrets"
+    ],
+    "633c1655bd32c001fbdf4bac6a0806bc47fe116147695b2647473f2f67e02615": [
+      "ast"
+    ],
+    "7a642f1f935567336ccaad6d51370b6b181be4c0a251192d591bc3843ae5702a": [
+      "ast"
+    ],
+    "80a52de221b5b92c4663892c891de3762413549cbe0decc7e9ac9d1f65484c51": [
+      "ast"
+    ],
+    "8c245814b1eca23143352a3e062d6135c730fbf0d555d6a02a76b343e423a669": [
+      "ast"
+    ],
+    "eebddcae5c95d513f5fe93f968a1b00a25748b58b95374e2f68415ba295919af": [
+      "ast"
+    ],
+    "63b355d4531400b43aaed272f0506da094f00abf48e492b7dd43a9ce4e5702ad": [
+      "ast"
+    ],
+    "8373d9204643d873ef5f08def6836913d30f7ead6550fdfcfe886300d82bed18": [
+      "ast"
+    ],
+    "fc72b86f87fabe52274ccba230a783f4580f359081f31552edd53e18cc3b9ef3": [
+      "ast",
+      "secrets"
+    ],
+    "616777e3796459bb7e8584f1fa0ca55ba069858b66b682bf5ea2912a1084c036": [
+      "ast"
+    ],
+    "88412aff8a08c14673e9cc6782d158641bb4a934535cf27b2569f55b2348a146": [
+      "configuration"
+    ],
+    "fb23c569170fe883c2cece178f99707ba703f42eb7a6fc6475bf259a2dc6e236": [
+      "ast"
+    ]
+  }
+}

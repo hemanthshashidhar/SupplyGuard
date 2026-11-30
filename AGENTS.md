@@ -1,0 +1,1 @@
+Use Python 3.12+ and run make check before delivery. Keep fixtures synthetic. Never run a scanned project or load its configuration as executable code. Persist only normalized records. Keep scanner failures and coverage gaps visible. Update the labeled cases when rules change.

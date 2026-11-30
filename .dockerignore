@@ -1,0 +1,7 @@
+.git
+.venv*
+.supplyguard
+__pycache__
+reports
+dist
+build

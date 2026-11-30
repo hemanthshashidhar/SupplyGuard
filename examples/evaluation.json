@@ -1,0 +1,18 @@
+{
+  "true_positives": 12,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "files": 4,
+  "before": 13,
+  "after": 12,
+  "median_seconds": 0.010739,
+  "durations_seconds": [
+    0.0149,
+    0.009978,
+    0.009802,
+    0.012503,
+    0.010739
+  ]
+}

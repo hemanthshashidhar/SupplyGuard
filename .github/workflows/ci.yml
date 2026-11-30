@@ -1,0 +1,35 @@
+name: Verify SupplyGuard
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: make install check build evaluate
+      - name: Verify installed CLI and expected policy decision
+        shell: bash
+        run: |
+          set -eu
+          supplyguard scan demo --offline --format sarif --sbom demo-bom.json > demo.sarif
+          supplyguard baseline compare demo --baseline examples/baseline.json --policy examples/policy.yml
+          curl --fail --max-time 30 -o "$RUNNER_TEMP/sarif-schema.json" https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/schemas/sarif-schema-2.1.0.json
+          python -c 'import json,jsonschema,sys; jsonschema.validate(json.load(open("demo.sarif")),json.load(open(sys.argv[1])))' "$RUNNER_TEMP/sarif-schema.json"
+          status=0
+          supplyguard scan demo --offline --fail-on high || status=$?
+          test "$status" = 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports-${{ matrix.python }}
+          path: |
+            demo.sarif
+            demo-bom.json

@@ -1,0 +1,6 @@
+rules:
+  - id: supplyguard-eval
+    languages: [python]
+    severity: ERROR
+    message: Review dynamic evaluation
+    pattern: eval(...)

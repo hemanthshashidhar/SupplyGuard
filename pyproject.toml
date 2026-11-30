@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools==83.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supplyguard"
+version = "0.1.0"
+description = "Bounded static repository security analysis and policy enforcement"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["click==8.3.3", "packaging==25.0", "httpx==0.28.1", "PyYAML>=6.0.2,<7"]
+
+[project.optional-dependencies]
+ui = ["typer==0.21.0", "rich>=14,<16", "pydantic>=2.12,<3"]
+sbom = ["cyclonedx-python-lib==11.12.0"]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1", "mypy>=1.16,<2", "build>=1.2,<2", "twine>=6,<7", "types-PyYAML", "jsonschema>=4,<5"]
+
+[project.scripts]
+supplyguard = "supplyguard.cli:main"
+
+[tool.setuptools.package-data]
+supplyguard = ["rules/*"]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["demo"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,6 @@
+include AGENTS.md Makefile Dockerfile constraints.txt
+recursive-include docs *.md
+recursive-include demo *
+recursive-exclude demo *.pyc
+recursive-include examples *.json *.yml
+include scripts/evaluate.py

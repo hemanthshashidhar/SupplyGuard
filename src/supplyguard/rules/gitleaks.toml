@@ -1,0 +1,5 @@
+title = "SupplyGuard format signatures"
+[[rules]]
+id = "sg-access-id"
+description = "Access identifier candidate"
+regex = '''\bAKIA[A-Z0-9]{16}\b'''
